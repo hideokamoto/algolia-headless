@@ -2,5 +2,17 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "github>hideokamoto/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "description": "The test matrix includes PHP 7.4. PHPUnit 9 is the last version that installs on PHP 7.4 (PHPUnit 10 needs PHP 8.1, 13 needs PHP 8.4.1), so a major update past 9 cannot install.",
+      "matchManagers": [
+        "composer"
+      ],
+      "matchPackageNames": [
+        "phpunit/phpunit"
+      ],
+      "allowedVersions": "<10"
+    }
   ]
 }
