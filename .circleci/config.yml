@@ -5,6 +5,13 @@ version: 2.1
 # and composer / PHPUnit run inside it, so PHP is not installed on the host.
 
 jobs:
+  # Required status check on main (branch protection). It waits for every phpunit job in the "test" workflow,
+  # so the protection names this one job instead of the PHP / WordPress versions, and adding or changing
+  # a version below does not change the protection. A no-op job runs nothing and uses no credits.
+  # https://circleci.com/docs/guides/orchestrate/no-op-job-recipes/
+  all-tests-passed:
+    type: no-op
+
   phpunit:
     machine:
       image: ubuntu-2404:current
@@ -129,3 +136,8 @@ workflows:
           name: phpunit-php8.4-wp-latest
           php_version: "8.4"
           wp_version: latest
+      # Keep this list in step with every phpunit job above.
+      - all-tests-passed:
+          requires:
+            - phpunit-php7.4-wp5.9
+            - phpunit-php8.4-wp-latest
